@@ -1,0 +1,36 @@
+;; NRL (Noah's Recon Log)
+;; @NRL_DIR@ is replaced with your install path by install.sh.
+
+(deflisten shots :initial "[]"
+  "'@NRL_DIR@/scripts/feed.sh'")
+
+(defwidget recon-log []
+  (box :class "recon" :orientation "v" :space-evenly false :spacing 6
+    (box :class "recon-header" :space-evenly false :spacing 12
+      (label :class "recon-title" :text "RECON LOG")
+      (label :class "recon-count" :halign "start" :hexpand true
+        :text "${arraylength(shots)} CONTACTS")
+      (label :class "recon-hint" :text "LMB COPY · RMB VIEW")
+      (eventbox :class "recon-clear" :cursor "pointer"
+        :onclick "'@NRL_DIR@/scripts/action.sh' purge"
+        (label :class "recon-clear-label" :text "PURGE")))
+    (label :class "recon-empty" :visible {arraylength(shots) == 0}
+      :text "NO CONTACTS LOGGED")
+    (box :orientation "h" :space-evenly false :spacing 8
+      (for shot in shots
+        (eventbox :class "shot" :cursor "pointer" :tooltip {shot.name}
+          :onclick "'@NRL_DIR@/scripts/action.sh' copy ${shot.idx}"
+          :onrightclick "'@NRL_DIR@/scripts/action.sh' open ${shot.idx}"
+          (box :orientation "v" :space-evenly false :spacing 2
+            (box :class "thumb"
+              (image :path {shot.path} :image-width 128 :image-height 72))
+            (label :class "shot-time" :halign "end" :text {shot.time})))))))
+
+;; Position: 10px in from the left, 10px up from the bottom.
+;; :monitor is overridden by MONITOR in nrl.conf when opened with `nrl`.
+(defwindow recon
+  :monitor 0
+  :geometry (geometry :x "10px" :y "-10px" :anchor "bottom left")
+  :stacking "fg"
+  :wm-ignore true
+  (recon-log))

@@ -1,0 +1,44 @@
+// NRL default theme: neutral dark.
+// To restyle, change these variables, then run: nrl reload
+$bg:         rgba(24, 24, 27, 0.92); // panel background (alpha needs a compositor)
+$surface:    #27272a;                // thumbnail cards
+$surface-hi: #3f3f46;                // thumbnail hover
+$border:     #71717a;                // panel frame
+$border-dim: #3f3f46;                // dividers, card borders
+$accent:     #60a5fa;                // title, times, hover outline
+$text:       #e4e4e7;
+$dim:        #a1a1aa;
+$alert:      #f87171;                // PURGE button
+
+* { all: unset; font-family: monospace; font-size: 11px; }
+
+.recon {
+  background-color: $bg;
+  border: 2px solid $border;
+  padding: 8px;
+}
+
+.recon-header {
+  border-bottom: 1px solid $border-dim;
+  padding-bottom: 4px;
+}
+.recon-title { color: $accent; font-weight: bold; letter-spacing: 3px; }
+.recon-count { color: $dim; }
+.recon-hint  { color: $border; letter-spacing: 1px; }
+.recon-empty { color: $dim; padding: 12px 0; }
+
+.recon-clear { color: $alert; border: 1px solid $alert; letter-spacing: 2px; }
+.recon-clear:hover { background-color: $alert; color: $surface; }
+.recon-clear-label { padding: 0 6px 0 8px; }
+
+.shot {
+  background-color: $surface;
+  border: 1px solid $border-dim;
+  padding: 3px;
+}
+.shot:hover {
+  background-color: $surface-hi;
+  border-color: $accent;
+}
+.thumb { min-width: 128px; min-height: 72px; }
+.shot-time { color: $accent; font-size: 10px; }

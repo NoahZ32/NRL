@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# nrl: control NRL (Noah's Recon Log).
+set -u
+NRL_DIR="${NRL_DIR:-${XDG_CONFIG_HOME:-$HOME/.config}/nrl}"
+if [ ! -f "$NRL_DIR/scripts/lib.sh" ]; then
+  echo "nrl: not installed at $NRL_DIR (run install.sh)" >&2
+  exit 1
+fi
+# shellcheck source=/dev/null
+. "$NRL_DIR/scripts/lib.sh"
+
+EWW="${EWW:-$(command -v eww || echo "$HOME/.local/bin/eww")}"
+e() { "$EWW" -c "$NRL_DIR" "$@"; }
+
+usage() {
+  cat <<EOF
+usage: nrl [command]
+  toggle    show/hide the panel (default)
+  open      show the panel
+  close     hide the panel
+  reload    reload the theme/layout after editing eww.scss or eww.yuck
+  restart   restart NRL (use after editing nrl.conf)
+  purge     clear the screenshot folder (same as the PURGE button)
+  dir       print the watched screenshot folder
+  logs      follow NRL's eww log (for troubleshooting)
+EOF
+}
+
+case "${1:-toggle}" in
+  toggle)  e open --toggle recon --screen "$MONITOR" ;;
+  open)    e open recon --screen "$MONITOR" ;;
+  close)   e close recon ;;
+  reload)  e reload ;;
+  restart) e kill >/dev/null 2>&1; sleep 0.5; e open recon --screen "$MONITOR" ;;
+  purge)   "$NRL_DIR/scripts/action.sh" purge ;;
+  dir)     echo "$SCREENSHOT_DIR" ;;
+  logs)    e logs ;;
+  -h | --help | help) usage ;;
+  *) usage >&2; exit 1 ;;
+esac
